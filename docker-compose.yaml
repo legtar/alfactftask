@@ -1,0 +1,15 @@
+services:
+    soviet:
+        build: .
+        ports:
+            - "8080:8080"
+        pids_limit: 10000
+        environment:
+            PORT: 8080
+        volumes:
+            - ./how_to_block_ads.txt:/how_to_block_ads.txt
+        read_only: true
+        tmpfs:
+            - /tmp
+        restart: always
+        stop_grace_period: 0s
